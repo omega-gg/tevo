@@ -68,7 +68,7 @@ unix:QMAKE_LFLAGS += "-Wl,-rpath,'\$$ORIGIN'"
 
 include($$SK/src/Sk.pri)
 
-!contains(DEFINES, SK_VLC):DEFINES += SK_NO_MEDIADOWNLOAD
+!contains(DEFINES, SK_VLC):DEFINES += SK_NO_MEDIADOWNLOAD SK_NO_CHROMECAST
 
 include(src/global/global.pri)
 include(src/controllers/controllers.pri)

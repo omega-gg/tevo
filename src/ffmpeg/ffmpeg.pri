@@ -2,8 +2,11 @@
 
 HEADERS += $$SK_MEDIA/ffmpeg/WFfmpegPlayer.h \
            $$SK_MEDIA/ffmpeg/WFfmpegPlayer_p.h \
+           $$SK_MEDIA/ffmpeg/WFfmpegGraph.h \
+           $$SK_MEDIA/ffmpeg/WFfmpegGraph_p.h \
            $$SK_MEDIA/media/WBackendFfmpeg.h \
            $$SK_MEDIA/media/WBackendFfmpeg_p.h \
 
 SOURCES += $$SK_MEDIA/ffmpeg/WFfmpegPlayer.cpp \
+           $$SK_MEDIA/ffmpeg/WFfmpegGraph.cpp \
            $$SK_MEDIA/media/WBackendFfmpeg.cpp \
