@@ -17,7 +17,7 @@ contains(QT_MAJOR_VERSION, 4) {
 
     QT += network qml xml xmlpatterns
 } else {
-    QT += network qml xml core5compat
+    QT += network qml quick widgets xml core5compat
 }
 
 # NOTE: This makes sure we don't build against the gui dependency. It does not work for Qt4

@@ -19,6 +19,10 @@ HEADERS += $$SK_CORE/controllers/WController.h \
            $$SK_TORRENT/controllers/WControllerTorrent_p.h \
            src/controllers/ControllerCore.h \
 
+greaterThan(QT_MAJOR_VERSION, 5): HEADERS += $$SK_CORE/controllers/WControllerDeclarative.h \
+                                             $$SK_GUI/controllers/WControllerView.h \
+                                             $$SK_GUI/controllers/WControllerView_p.h \
+
 SOURCES += $$SK_CORE/controllers/WController.cpp \
            $$SK_CORE/controllers/WControllerApplication.cpp \
            $$SK_CORE/controllers/WControllerFile.cpp \
@@ -31,3 +35,5 @@ SOURCES += $$SK_CORE/controllers/WController.cpp \
            $$SK_TORRENT/controllers/WControllerTorrent.cpp \
            src/controllers/ControllerCore.cpp \
 
+greaterThan(QT_MAJOR_VERSION, 5): SOURCES += $$SK_CORE/controllers/WControllerDeclarative.cpp \
+                                             $$SK_GUI/controllers/WControllerView.cpp \

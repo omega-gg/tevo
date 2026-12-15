@@ -32,12 +32,14 @@
 // Sk includes
 #include <WControllerApplication>
 #include <WControllerFile>
+#include <WControllerDeclarative>
 #include <WControllerNetwork>
 #include <WControllerPlaylist>
 #include <WControllerMedia>
 #include <WControllerTorrent>
 #include <WCache>
 #include <WLoaderVbml>
+#include <WLoaderWeb>
 #include <WLoaderTorrent>
 #include <WBackendIndex>
 #ifndef SK_NO_TORRENT
@@ -252,6 +254,16 @@ ControllerCore::ControllerCore() : WController()
     // LoaderVbml
 
     wControllerPlaylist->registerLoader(WBackendNetQuery::TypeVbml, new WLoaderVbml(this));
+
+#ifndef SK_NO_LOADERWEB
+    //---------------------------------------------------------------------------------------------
+    // LoaderWeb
+
+    // NOTE: The view of WLoaderWeb requires the declarative engine, SK_NO_QML skips it.
+    W_CREATE_CONTROLLER(WControllerDeclarative);
+
+    wControllerPlaylist->registerLoader(WBackendNetQuery::TypeWeb, new WLoaderWeb(this));
+#endif
 
 #ifndef SK_NO_TORRENT
     //---------------------------------------------------------------------------------------------

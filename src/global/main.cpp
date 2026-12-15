@@ -21,7 +21,11 @@
 //=================================================================================================
 
 // Sk includes
+#ifdef QT_6
+#include <WApplication>
+#else
 #include <WCoreApplication>
+#endif
 
 // Application includes
 #include <ControllerCore.h>
@@ -37,7 +41,12 @@ static const QString VERSION = "1.0.0-1";
 
 int main(int argc, char * argv[])
 {
+#ifdef QT_6
+    // NOTE: The view of WLoaderWeb requires a gui application.
+    QCoreApplication * application = WApplication::create(argc, argv, Sk::Multiple);
+#else
     QCoreApplication * application = WCoreApplication::create(argc, argv);
+#endif
 
     if (application == NULL) return 0;
 
