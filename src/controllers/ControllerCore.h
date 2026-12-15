@@ -108,6 +108,7 @@ private: // Variables
     int _end;
 
     QString _backend;
+    QString _urlIndex;
 
     QString _screen;
 

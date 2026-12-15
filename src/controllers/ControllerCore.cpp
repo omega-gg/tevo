@@ -163,6 +163,10 @@ ControllerCore::ControllerCore() : WController()
             {
                 _backend = WControllerApplication::extractParameter(name);
             }
+            else if (name.startsWith("index="))
+            {
+                _urlIndex = WControllerApplication::extractParameter(string);
+            }
             else if (name.startsWith("screen="))
             {
                 name = WControllerApplication::extractParameter(name);
@@ -364,6 +368,7 @@ void ControllerCore::help() const
           "\n"
           "--backend=<string>     Set a backend based on its name in lowercase\n"
           "                       (defaults to duckduckgo)\n"
+          "--index=<url>          Load the backends from this custom index\n"
           "\n"
           "--screen=<string>      Set a tevolution screen based on its magic number\n"
           "                       (xxx-xxx-xxx-xxx)\n"
@@ -443,11 +448,15 @@ void ControllerCore::loadTrack()
 
 void ControllerCore::createIndex()
 {
+    if (_urlIndex.isEmpty())
+    {
 #ifdef SK_NO_TORRENT
-    _index = new WBackendIndex(WControllerFile::fileUrl(_path + "/backend/indexLite.vbml"));
+        _index = new WBackendIndex(WControllerFile::fileUrl(_path + "/backend/indexLite.vbml"));
 #else
-    _index = new WBackendIndex(WControllerFile::fileUrl(_path + "/backend/index.vbml"));
+        _index = new WBackendIndex(WControllerFile::fileUrl(_path + "/backend/index.vbml"));
 #endif
+    }
+    else _index = new WBackendIndex(_urlIndex);
 
     connect(_index, SIGNAL(loaded()), this, SLOT(onIndexLoaded()));
 }
@@ -519,6 +528,14 @@ void ControllerCore::onLoaded()
 void ControllerCore::onIndexLoaded()
 {
     disconnect(_index, SIGNAL(loaded()), this, SLOT(onIndexLoaded()));
+
+    // NOTE: The '--index' url does not support updates.
+    if (_urlIndex.isEmpty() == false)
+    {
+        onIndexUpdated();
+
+        return;
+    }
 
 #if defined(SK_BACKEND_LOCAL) && defined(SK_DEPLOY) == false
     // NOTE: This makes sure that we have the latest local vbml loaded.

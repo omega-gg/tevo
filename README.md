@@ -57,6 +57,7 @@ Get the application on the [release page](https://github.com/omega-gg/tevo/relea
 
     --backend=<string>     Set a backend based on its name in lowercase
                            (defaults to duckduckgo)
+    --index=<url>          Load the backends from this custom index
 
     --screen=<string>      Set a tevolution screen based on its magic number
                            (xxx-xxx-xxx-xxx)
