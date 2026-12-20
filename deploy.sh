@@ -54,8 +54,9 @@ deployMacOS()
     -name "*.dylib" | while read -r plugin; do
 
         case "$plugin" in
-            */*/*/*) path="../../" ;;
-            *)       path="../"    ;;
+            */*/*/*) path="../../../" ;;
+            */*/*)   path="../../"    ;;
+            *)       path="../"       ;;
         esac
 
         installMacOS "$plugin" "$path"
