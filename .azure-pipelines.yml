@@ -71,23 +71,6 @@ jobs:
 # Linux
 #--------------------------------------------------------------------------------------------------
 
-- job: linux32_qt4
-  pool:
-    vmImage: "ubuntu-latest"
-  steps:
-  # NOTE: i386 DNS resolution fails under the default seccomp profile.
-  - bash: |
-      docker run -d --name ubuntu --security-opt seccomp=unconfined -v $PWD:/tevo i386/ubuntu:18.04 tail -f /dev/null
-      docker exec -t ubuntu bash -c "cd /tevo;
-                                     apt-get update;
-                                     apt-get -y install sudo curl zip git;
-                                     sh environment.sh qt4;
-                                     sh build.sh linux all;
-                                     cd deploy;
-                                     zip -rqy ../tevo.zip *"
-  - publish: $(System.DefaultWorkingDirectory)/tevo.zip
-    artifact: tevo-linux32-qt4
-
 - job: linux64_qt4
   pool:
     vmImage: "ubuntu-latest"

@@ -120,24 +120,6 @@ jobs:
 # Linux
 #--------------------------------------------------------------------------------------------------
 
-  linux32_qt4:
-    needs: release
-    runs-on: ubuntu-latest
-    steps:
-    - uses: actions/checkout@v5
-    # NOTE: i386 DNS resolution fails under the default seccomp profile.
-    - run: |
-        docker run -d --name ubuntu --security-opt seccomp=unconfined -v $PWD:/tevo i386/ubuntu:18.04 tail -f /dev/null
-        docker exec -t ubuntu bash -c "set -e;
-                                       cd /tevo;
-                                       apt-get update;
-                                       apt-get -y install sudo curl zip git;
-                                       sh environment.sh qt4;
-                                       sh build.sh linux all;
-                                       cd deploy;
-                                       zip -rqy ../tevo-linux32-qt4-$GITHUB_RUN_NUMBER.zip *"
-        gh release upload build tevo-linux32-qt4-$GITHUB_RUN_NUMBER.zip --clobber
-
   linux64_qt4:
     needs: release
     runs-on: ubuntu-latest
